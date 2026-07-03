@@ -1,0 +1,35 @@
+# Maven
+target/
+dependency-reduced-pom.xml
+*.jar
+!src/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Config (external, placed alongside JAR)
+# application.yml is committed as default;
+# users place their own externally at runtime
+
+# Temp
+tmp/
+temp/
+*.tmp

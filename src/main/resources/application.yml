@@ -1,0 +1,54 @@
+# ============================================================
+# OPC UA 客户端配置文件
+# 将此文件放在 JAR 同级目录下，修改后无需重新打包即可生效
+# ============================================================
+
+# 配置文件变更检测间隔（秒），默认 10 秒
+configReloadInterval: 10
+
+# 连接失败后重试间隔（秒）
+reconnectInterval: 5
+
+# 端点列表（支持多个端点同时连接）
+endpoints:
+  # ---- 端点1：订阅模式示例 ----
+  - name: "示例服务器1"
+    url: "opc.tcp://localhost:4840"
+    mode: "auto"       # subscription / polling / auto
+    samplingInterval: 1000.0   # 订阅采样间隔 (ms)
+    publishingInterval: 1000.0 # 发布间隔 (ms)
+    queueSize: 10
+    nodes:
+      - nodeId: "ns=2;s=|var|Delta-x86-Linux-SM.PLC1.G_ThirdParty.G_wToAgv1"
+        name: "PLC1状态"
+        namespaceIndex: 2
+        identifier: "|var|Delta-x86-Linux-SM.PLC1.G_ThirdParty.G_wToAgv1"
+      - nodeId: "ns=2;s=|var|Delta-x86-Linux-SM.PLC1.G_ThirdParty.G_wFromAgv1"
+        name: "AGV写入"
+        namespaceIndex: 2
+        identifier: "|var|Delta-x86-Linux-SM.PLC1.G_ThirdParty.G_wFromAgv1"
+
+  # ---- 端点2：轮询模式示例 ----
+  # - name: "示例服务器2"
+  #   url: "opc.tcp://192.168.1.100:4840"
+  #   mode: "polling"            # 轮询模式
+  #   pollingInterval: 2000      # 轮询间隔 (ms)
+  #   nodes:
+  #     - nodeId: "ns=2;s=FlowRate"
+  #       name: "流量计"
+  #       namespaceIndex: 2
+  #       identifier: "FlowRate"
+
+  # ---- 端点3：自动模式示例（优先订阅，失败回退轮询） ----
+  # - name: "示例服务器3"
+  #   url: "opc.tcp://192.168.1.200:4840"
+  #   mode: "auto"
+  #   pollingInterval: 3000
+  #   samplingInterval: 1000.0
+  #   publishingInterval: 1000.0
+  #   queueSize: 10
+  #   nodes:
+  #     - nodeId: "ns=2;s=Level"
+  #       name: "液位计"
+  #       namespaceIndex: 2
+  #       identifier: "Level"
